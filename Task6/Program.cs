@@ -256,10 +256,6 @@
         //----------------------------------------------------------
         // Case2: Update Student Address
         //----------------------------------------------------------
-
-
-
-
         static void UpdateStudentAddress()
         {
             static Student ChooseStudent()
@@ -280,8 +276,9 @@
                 Console.WriteLine("Address updated to: " + student.Address);
             }
         }
-
+        //----------------------------------------------------------
         // Case 3: Make a Deposit
+        //----------------------------------------------------------
         static void MakeDeposit()
         {
             BankAccount account = ChooseAccount();
@@ -297,8 +294,9 @@
                 Console.WriteLine("Invalid amount entered.");
             }
         }
-
+        //----------------------------------------------------------
         // Case 4: Make a Withdrawal
+        //----------------------------------------------------------
 
         static void MakeWithdrawal()
         {
@@ -316,6 +314,15 @@
             }
         }
 
+        //----------------------------------------------------------
+        // Case 5: View Product Details
+        //----------------------------------------------------------
+        static void ViewProductDetails()
+        {
+            Product product = ChooseProduct();
+            double totalValue = product.GetInventoryValue();
+            Console.WriteLine("Total inventory value: " + totalValue);
+        }
 
 
 

@@ -142,7 +142,7 @@
                         break;
                 }
 
-                Console.WriteLine("press any key");
+                Console.WriteLine("If you want to clear the screen please press any key");
                 Console.ReadKey();
                 Console.Clear();
 
@@ -150,6 +150,50 @@
         
 
         }
-        
+
+        // Let the user choose the bank account details
+        static BankAccount ChooseAccount()
+        {
+            Console.Write("Choose the bank account (1 or 2): ");
+            string input = Console.ReadLine();
+            if (input == "2")
+            {
+                return account2;
+            }
+            return account1;
+
+
+            // Let the user choose the student:
+            static Student ChooseStudent()
+            {
+                Console.Write("Choose the student (1 or 2): ");
+                string input = Console.ReadLine();
+                if (input == "2")
+                {
+                    return student2;
+                }
+                return student1;
+            }
+
+            // Let the user choose the product:
+
+            static Product ChooseProduct()
+            {
+                Console.Write("Choose the product (1 or 2): ");
+                string input = Console.ReadLine();
+                if (input == "2")
+                {
+                    return product2;
+                }
+                return product1;
+            }
+
+
+
+        }
+
     }
+
+
+
 }

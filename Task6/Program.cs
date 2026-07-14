@@ -22,10 +22,20 @@
         public int Grade { get; set; }
         public string Name { get; set; }
         public string Address { get; set; }
-        private string email { get; set; }   // private - only accessible within the class
-        int age { get; set; }                // default (private) - only accessible within the class
+        private string email { get; set; }   
+        int age { get; set; }                
 
     }
+
+    //-----------------------------------------
+    // Program class:
+    public class Product
+    {
+        public string ProductName { get; set; }
+        public double Price { get; set; }
+        public int StockQuantity { get; set; }
+    }
+        //-----------------------------------------
         internal class Program
     {
         static void Main(string[] args)

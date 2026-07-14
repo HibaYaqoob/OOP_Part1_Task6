@@ -12,6 +12,53 @@
 
         // Default constructor (used for the two starting accounts)
         public BankAccount() { }
+
+
+        // Case 16 - Parameterized constructor (research)
+        public BankAccount(int accountNumber, string holderName, double balance)
+        {
+            AccountNumber = accountNumber;
+            HolderName = holderName;
+            Balance = balance;
+        }
+
+        // Case 18 - Read-only property (research): true when Balance is below 0
+        public bool IsOverdrawn
+        {
+            get { return Balance < 0; }
+        }
+
+        public void Deposit(double amount)
+        {
+            Balance += amount;
+            SendEmail();
+        }
+
+        public void Withdraw(double amount)
+        {
+            if (Balance >= amount)
+            {
+                Balance -= amount;
+            }
+            SendEmail();
+        }
+
+        public double CheckBalance()
+        {
+            PrintInformation();
+            return Balance;
+        }
+
+        private void PrintInformation()
+        {
+            Console.WriteLine("Name : " + HolderName);
+            Console.WriteLine("Balance: " + Balance);
+        }
+
+        private void SendEmail()
+        {
+            // some code to send email with operation information
+        }
     }
 
     //----------------------------------------------
@@ -147,7 +194,7 @@
                 Console.Clear();
 
             }
-        
+
 
         }
 
@@ -189,11 +236,45 @@
             }
 
 
+        }
+        // Case 1: View Account Details
+        static void ViewAccountDetails()
+        {
+            Console.Write("Choose the bank account (1 or 2): ");
+            int input = int.Parse(Console.ReadLine());
+            if (input == 1)
+            {
+                double result = account1.CheckBalance();
+                Console.WriteLine("returned balance" + result);
+            }
+            else if (input == 2)
+            {
+                double result = account2.CheckBalance();
+                Console.WriteLine("returned balance" + result);
+            }
+
+            else
+            {
+                Console.WriteLine("Enter valid account number");
+
+            }
+
+            //alternative way
+
+            BankAccount choosen = ChooseAccount();
+            choosen.CheckBalance();
 
         }
 
+        // 
+
+
+
+
     }
-
-
-
 }
+   
+
+
+
+

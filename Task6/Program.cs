@@ -144,7 +144,8 @@
                     case 1:
                         ViewAccountDetails();
                         break;
-                    case 2: //UpdateStudentAddress();
+                    case 2:
+                        UpdateStudentAddress();
                         break;
                     case 3: //MakeDeposit();
                         break;
@@ -210,17 +211,7 @@
             return account1;
 
 
-            // Let the user choose the student:
-            static Student ChooseStudent()
-            {
-                Console.Write("Choose the student (1 or 2): ");
-                string input = Console.ReadLine();
-                if (input == "2")
-                {
-                    return student2;
-                }
-                return student1;
-            }
+
 
             // Let the user choose the product:
 
@@ -258,22 +249,62 @@
                 Console.WriteLine("Enter valid account number");
 
             }
-
-            //alternative way
-
             BankAccount choosen = ChooseAccount();
             choosen.CheckBalance();
-
         }
 
-        // 
+        //----------------------------------------------------------
+        // Case2: Update Student Address
+        //----------------------------------------------------------
+
+
+
+
+        static void UpdateStudentAddress()
+        {
+            static Student ChooseStudent()
+            {
+                Console.Write("Choose the student (1 or 2): ");
+                string input = Console.ReadLine();
+                if (input == "2")
+                {
+                    return student2;
+                }
+                return student1;
+
+                Student student = ChooseStudent();
+
+                Console.Write("Enter new address: ");
+                string newAddress = Console.ReadLine();
+                student.Address = newAddress;
+                Console.WriteLine("Address updated to: " + student.Address);
+            }
+        }
+
+        // Case 3: Make a Deposit
+        static void MakeDeposit()
+        {
+            BankAccount account = ChooseAccount();
+            Console.Write("Enter deposit amount: ");
+            try
+            {
+                double amount = double.Parse(Console.ReadLine());
+                account.Deposit(amount);
+                Console.WriteLine(account.HolderName + "'s updated balance: " + account.Balance);
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid amount entered.");
+            }
+        }
+
 
 
 
 
     }
 }
-   
+
 
 
 

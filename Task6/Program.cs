@@ -147,9 +147,9 @@
                     case 2:
                         UpdateStudentAddress();
                         break;
-                    case 3: //MakeDeposit();
+                    case 3: MakeDeposit();
                         break;
-                    case 4: //MakeWithdrawal();                       
+                    case 4: MakeWithdrawal();                       
                         break;
                     case 5: //ViewProductDetails();
                         break;
@@ -291,6 +291,24 @@
                 double amount = double.Parse(Console.ReadLine());
                 account.Deposit(amount);
                 Console.WriteLine(account.HolderName + "'s updated balance: " + account.Balance);
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid amount entered.");
+            }
+        }
+
+        // Case 4: Make a Withdrawal
+
+        static void MakeWithdrawal()
+        {
+            BankAccount account = ChooseAccount();
+            Console.Write("Enter withdrawal amount: ");
+            try
+            {
+                double amount = double.Parse(Console.ReadLine());
+                account.Withdraw(amount);
+                Console.WriteLine("Updated balance: " + account.Balance);
             }
             catch (Exception)
             {

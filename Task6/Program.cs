@@ -28,7 +28,7 @@
     }
 
     //-----------------------------------------
-    // Program class:
+    // Product class:
     public class Product
     {
         public string ProductName { get; set; }

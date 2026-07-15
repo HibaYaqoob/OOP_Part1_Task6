@@ -209,7 +209,8 @@
                             break;
                         case 8: RestockProduct(); 
                             break;
-                        case 9: //TransferBetweenAccounts(); break;
+                        case 9: TransferBetweenAccounts();
+                            break;
                         case 10: //UpdateStudentGrade(); break;
                         case 11: //StudentReportCard(); break;
                         case 12: //AccountHealthStatus(); break;
@@ -453,6 +454,43 @@
                 Console.WriteLine("Invalid quantity entered.");
             }
         }
+
+
+        //--------------------------------------------------------------------------------------
+        // Case 9 - Transfer Between Accounts
+        //--------------------------------------------------------------------------------------
+
+        static void TransferBetweenAccounts()
+        {
+            Console.WriteLine("Choose SOURCE account:");
+            BankAccount source = ChooseAccount();
+            Console.WriteLine("Choose DESTINATION account:");
+            BankAccount destination = ChooseAccount();
+
+            Console.Write("Enter transfer amount: ");
+            try
+            {
+                double amount = double.Parse(Console.ReadLine());
+
+                if (source.Balance >= amount)
+                {
+                    source.Withdraw(amount);
+                    destination.Deposit(amount);
+                    Console.WriteLine("Transfer successful.");
+                    Console.WriteLine(source.HolderName + "'s new balance: " + source.Balance);
+                    Console.WriteLine(destination.HolderName + "'s new balance: " + destination.Balance);
+                }
+                else
+                {
+                    Console.WriteLine("Transfer failed: insufficient balance in source account.");
+                }
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid amount entered.");
+            }
+        }
+
 
 
 

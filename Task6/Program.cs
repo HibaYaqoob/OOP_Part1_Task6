@@ -72,6 +72,23 @@
         private string email { get; set; }
         int age { get; set; }
 
+        private string securityPin;
+        public string SecurityPin
+        {
+            set { securityPin = value; }
+        }
+
+        public void Register(string Email)
+        {
+            email = Email;
+            SendEmail();
+        }
+
+        private void SendEmail()
+        {
+            // code to send email
+        }
+
     }
 
     //-----------------------------------------
@@ -186,7 +203,8 @@
                         case 5:
                             ViewProductDetails();
                             break;
-                        case 6: //RegisterStudent(); break;
+                        case 6: RegisterStudent();
+                            break;
                         case 7: //CompareAccountBalances(); break;
                         case 8: //RestockProduct(); break;
                         case 9: //TransferBetweenAccounts(); break;
@@ -369,6 +387,17 @@
             }
 
             return product1;
+        }
+
+
+
+        static void RegisterStudent()
+        {
+            Student student = ChooseStudent();
+            Console.Write("Enter email: ");
+            string email = Console.ReadLine();
+            student.Register(email);
+            Console.WriteLine(student.Name + " has been registered successfully.");
         }
 
 

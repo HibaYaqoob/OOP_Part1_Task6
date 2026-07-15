@@ -213,7 +213,8 @@
                             break;
                         case 10: UpdateStudentGrade();
                             break;
-                        case 11: //StudentReportCard(); break;
+                        case 11: StudentReportCard();
+                            break;
                         case 12: //AccountHealthStatus(); break;
                         case 13: //BulkSaleWithRevenue(); break;
                         case 14: //ScholarshipEligibilityCheck(); break;
@@ -522,6 +523,12 @@
             Console.WriteLine("Grade updated to: " + student.Grade);
         }
 
+
+
+        // ----------------------------------------------------------
+        //Case 11 - Student Report Card
+        // ----------------------------------------------------------
+
         static void StudentReportCard()
         {
             Student student = ChooseStudent();
@@ -533,9 +540,6 @@
             Console.WriteLine("Grade: " + student.Grade);
             Console.WriteLine("Status: " + status);
         }
-
-
-
 
 
 

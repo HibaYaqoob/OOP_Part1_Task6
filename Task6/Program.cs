@@ -81,6 +81,39 @@
         public string ProductName { get; set; }
         public double Price { get; set; }
         public int StockQuantity { get; set; }
+
+        public void Sell(int quantity)
+        {
+            if (StockQuantity >= quantity)
+            {
+                StockQuantity -= quantity;
+            }
+            else
+            {
+                Console.WriteLine("Not enough stock to complete this sale.");
+            }
+            //LogTransaction();
+        }
+
+        public void Restock(int quantity)
+        {
+            StockQuantity += quantity;
+            //LogTransaction();
+        }
+
+        public double GetInventoryValue()
+        {
+            PrintDetails();
+            return Price * StockQuantity;
+        }
+
+        private void PrintDetails()
+        {
+            Console.WriteLine("Product Name: " + ProductName);
+            Console.WriteLine("Price: " + Price);
+            Console.WriteLine("Stock Quantity: " + StockQuantity);
+        }
+
     }
     //-----------------------------------------
     public class Program
@@ -97,8 +130,7 @@
         static void Main(string[] args)
         {
 
-            static void Main(string[] args)
-            {
+            
                 bool exitApp = false;
 
                 while (exitApp == false)
@@ -215,7 +247,9 @@
 
 
             }
+            //----------------------------------------------------------
             // Case 1: View Account Details
+            //----------------------------------------------------------
             static void ViewAccountDetails()
             {
                 Console.Write("Choose the bank account (1 or 2): ");
@@ -240,33 +274,39 @@
                 choosen.CheckBalance();
             }
 
-            //----------------------------------------------------------
-            // Case2: Update Student Address
-            //----------------------------------------------------------
-            static void UpdateStudentAddress()
+        //----------------------------------------------------------
+        // Case2: Update Student Address
+        //----------------------------------------------------------
+        static Student ChooseStudent()
+        {
+            Console.Write("Choose the student (1 or 2): ");
+            string input = Console.ReadLine();
+
+            if (input == "2")
             {
-                static Student ChooseStudent()
-                {
-                    Console.Write("Choose the student (1 or 2): ");
-                    string input = Console.ReadLine();
-                    if (input == "2")
-                    {
-                        return student2;
-                    }
-                    return student1;
-
-                    Student student = ChooseStudent();
-
-                    Console.Write("Enter new address: ");
-                    string newAddress = Console.ReadLine();
-                    student.Address = newAddress;
-                    Console.WriteLine("Address updated to: " + student.Address);
-                }
+                return student2;
             }
-            //----------------------------------------------------------
-            // Case 3: Make a Deposit
-            //----------------------------------------------------------
-            static void MakeDeposit()
+
+            return student1;
+        }
+
+        static void UpdateStudentAddress()
+        {
+            Student student = ChooseStudent();
+
+            Console.Write("Enter the new address: ");
+            string newAddress = Console.ReadLine();
+
+            student.Address = newAddress;
+
+            Console.WriteLine("Address updated successfully!");
+            Console.WriteLine("Student: " + student.Name);
+            Console.WriteLine("New Address: " + student.Address);
+        }
+        //----------------------------------------------------------
+        // Case 3: Make a Deposit
+        //----------------------------------------------------------
+        static void MakeDeposit()
             {
                 BankAccount account = ChooseAccount();
                 Console.Write("Enter deposit amount: ");
@@ -301,22 +341,42 @@
                 }
             }
 
-            //----------------------------------------------------------
-            // Case 5: View Product Details
-            //----------------------------------------------------------
-            static void ViewProductDetails()
+        //----------------------------------------------------------
+        // Case 5: View Product Details
+        //----------------------------------------------------------
+        static void ViewProductDetails()
+        {
+            Product product = ChooseProduct();
+
+            double totalValue = product.GetInventoryValue();
+
+            Console.WriteLine("Product Details:");
+            Console.WriteLine("Name: " + product.ProductName);
+            Console.WriteLine("Price: " + product.Price);
+            Console.WriteLine("Quantity: " + product.StockQuantity);
+            Console.WriteLine("Total inventory value: " + totalValue);
+        }
+       
+
+        static Product ChooseProduct()
+        {
+            Console.Write("Choose the product (1 or 2): ");
+            string input = Console.ReadLine();
+
+            if (input == "2")
             {
-                // Product product = ChooseProduct();
-                //double totalValue = product.GetInventoryValue();
-                //Console.WriteLine("Total inventory value: " + totalValue);
+                return product2;
             }
 
-
-
-
+            return product1;
         }
+
+
+
+
     }
-}
+    }
+
 
 
 

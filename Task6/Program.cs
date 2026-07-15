@@ -97,239 +97,226 @@
         static void Main(string[] args)
         {
 
-            bool exitApp = false;
-
-            while (exitApp == false)
+            static void Main(string[] args)
             {
-                Console.WriteLine("\n===== OOP Part 1 - Bank / Student / Product Manager =====");
-                Console.WriteLine(" 1. View Account Details");
-                Console.WriteLine(" 2. Update Student Address");
-                Console.WriteLine(" 3. Make a Deposit");
-                Console.WriteLine(" 4. Make a Withdrawal");
-                Console.WriteLine(" 5. View Product Details");
-                Console.WriteLine(" 6. Register a Student");
-                Console.WriteLine(" 7. Compare Two Account Balances");
-                Console.WriteLine(" 8. Restock Product & Stock Level Check");
-                Console.WriteLine(" 9. Transfer Between Accounts");
-                Console.WriteLine("10. Update Student Grade (Validated)");
-                Console.WriteLine("11. Student Report Card");
-                Console.WriteLine("12. Account Health Status");
-                Console.WriteLine("13. Bulk Sale With Revenue Calculation");
-                Console.WriteLine("14. Scholarship Eligibility Check");
-                Console.WriteLine("15. Full Balance Top-Up Flow");
-                Console.WriteLine("16. Quick Account Opening (Parameterized Constructor)");
-                Console.WriteLine("17. Total Students Counter (Static Field & Method)");
-                Console.WriteLine("18. Overdrawn Account Check (Read-Only Property)");
-                Console.WriteLine("19. Set Student Security PIN (Write-Only Property)");
-                Console.WriteLine("20. Exit");
-                Console.Write("Choose an option: ");
+                bool exitApp = false;
 
-                int choice;
+                while (exitApp == false)
+                {
+                    Console.WriteLine("\n===== OOP Part 1 - Bank / Student / Product Manager =====");
+                    Console.WriteLine(" 1. View Account Details");
+                    Console.WriteLine(" 2. Update Student Address");
+                    Console.WriteLine(" 3. Make a Deposit");
+                    Console.WriteLine(" 4. Make a Withdrawal");
+                    Console.WriteLine(" 5. View Product Details");
+                    Console.WriteLine(" 6. Register a Student");
+                    Console.WriteLine(" 7. Compare Two Account Balances");
+                    Console.WriteLine(" 8. Restock Product & Stock Level Check");
+                    Console.WriteLine(" 9. Transfer Between Accounts");
+                    Console.WriteLine("10. Update Student Grade (Validated)");
+                    Console.WriteLine("11. Student Report Card");
+                    Console.WriteLine("12. Account Health Status");
+                    Console.WriteLine("13. Bulk Sale With Revenue Calculation");
+                    Console.WriteLine("14. Scholarship Eligibility Check");
+                    Console.WriteLine("15. Full Balance Top-Up Flow");
+                    Console.WriteLine("16. Quick Account Opening (Parameterized Constructor)");
+                    Console.WriteLine("17. Total Students Counter (Static Field & Method)");
+                    Console.WriteLine("18. Overdrawn Account Check (Read-Only Property)");
+                    Console.WriteLine("19. Set Student Security PIN (Write-Only Property)");
+                    Console.WriteLine("20. Exit");
+                    Console.Write("Choose an option: ");
 
-                // To check if the input is a valid integer
+                    int choice;
+                    try
+                    {
+                        choice = int.Parse(Console.ReadLine());
+                    }
+                    catch (Exception)
+                    {
+                        Console.WriteLine("Invalid input. Please enter a number from 1 to 20.");
+                        continue;
+                    }
+
+                    switch (choice)
+                    {
+                        case 1:
+                            ViewAccountDetails();
+                            break;
+                        case 2:
+                            UpdateStudentAddress();
+                            break;
+                        case 3:
+                            MakeDeposit();
+                            break;
+                        case 4:
+                            MakeWithdrawal();
+                            break;
+                        case 5:
+                            ViewProductDetails();
+                            break;
+                        case 6: //RegisterStudent(); break;
+                        case 7: //CompareAccountBalances(); break;
+                        case 8: //RestockProduct(); break;
+                        case 9: //TransferBetweenAccounts(); break;
+                        case 10: //UpdateStudentGrade(); break;
+                        case 11: //StudentReportCard(); break;
+                        case 12: //AccountHealthStatus(); break;
+                        case 13: //BulkSaleWithRevenue(); break;
+                        case 14: //ScholarshipEligibilityCheck(); break;
+                        case 15: //FullBalanceTopUpFlow(); break;
+                        case 16: //QuickAccountOpening(); break;
+                        case 17: //TotalStudentsCounter(); break;
+                        case 18: //OverdrawnAccountCheck(); break;
+                        case 19: //SetStudentSecurityPin(); break;
+                        case 20:
+                            exitApp = true;
+                            Console.WriteLine("Goodbye!");
+                            break;
+                        default:
+                            Console.WriteLine("Invalid option, please choose between 1 and 20.");
+                            break;
+                    }
+
+                    Console.WriteLine("press any key");
+                    Console.ReadKey();
+                    Console.Clear();
+
+                }
+
+
+            }
+
+            // Let the user choose the bank account details
+            static BankAccount ChooseAccount()
+            {
+                Console.Write("Choose the bank account (1 or 2): ");
+                string input = Console.ReadLine();
+                if (input == "2")
+                {
+                    return account2;
+                }
+                return account1;
+
+
+
+
+                // Let the user choose the product:
+
+                static Product ChooseProduct()
+                {
+                    Console.Write("Choose the product (1 or 2): ");
+                    string input = Console.ReadLine();
+                    if (input == "2")
+                    {
+                        return product2;
+                    }
+                    return product1;
+                }
+
+
+            }
+            // Case 1: View Account Details
+            static void ViewAccountDetails()
+            {
+                Console.Write("Choose the bank account (1 or 2): ");
+                int input = int.Parse(Console.ReadLine());
+                if (input == 1)
+                {
+                    double result = account1.CheckBalance();
+                    Console.WriteLine("returned balance" + result);
+                }
+                else if (input == 2)
+                {
+                    double result = account2.CheckBalance();
+                    Console.WriteLine("returned balance" + result);
+                }
+
+                else
+                {
+                    Console.WriteLine("Enter valid account number");
+
+                }
+                BankAccount choosen = ChooseAccount();
+                choosen.CheckBalance();
+            }
+
+            //----------------------------------------------------------
+            // Case2: Update Student Address
+            //----------------------------------------------------------
+            static void UpdateStudentAddress()
+            {
+                static Student ChooseStudent()
+                {
+                    Console.Write("Choose the student (1 or 2): ");
+                    string input = Console.ReadLine();
+                    if (input == "2")
+                    {
+                        return student2;
+                    }
+                    return student1;
+
+                    Student student = ChooseStudent();
+
+                    Console.Write("Enter new address: ");
+                    string newAddress = Console.ReadLine();
+                    student.Address = newAddress;
+                    Console.WriteLine("Address updated to: " + student.Address);
+                }
+            }
+            //----------------------------------------------------------
+            // Case 3: Make a Deposit
+            //----------------------------------------------------------
+            static void MakeDeposit()
+            {
+                BankAccount account = ChooseAccount();
+                Console.Write("Enter deposit amount: ");
                 try
                 {
-                    choice = int.Parse(Console.ReadLine());
+                    double amount = double.Parse(Console.ReadLine());
+                    account.Deposit(amount);
+                    Console.WriteLine(account.HolderName + "'s updated balance: " + account.Balance);
                 }
                 catch (Exception)
                 {
-                    Console.WriteLine("Invalid input. Please enter a number from 1 to 20.");
-                    continue;
+                    Console.WriteLine("Invalid amount entered.");
                 }
+            }
+            //----------------------------------------------------------
+            // Case 4: Make a Withdrawal
+            //----------------------------------------------------------
 
-                // Which Case :
-
-                switch (choice)
+            static void MakeWithdrawal()
+            {
+                BankAccount account = ChooseAccount();
+                Console.Write("Enter withdrawal amount: ");
+                try
                 {
-                    case 1:
-                        ViewAccountDetails();
-                        break;
-                    case 2:
-                        UpdateStudentAddress();
-                        break;
-                    case 3: MakeDeposit();
-                        break;
-                    case 4: MakeWithdrawal();                       
-                        break;
-                    case 5: //ViewProductDetails();
-                        break;
-                    case 6: //RegisterStudent();
-                        break;
-                    case 7: //CompareAccountBalances();
-                        break;
-                    case 8: //RestockProduct();
-                        break;
-                    case 9: //TransferBetweenAccounts();
-                        break;
-                    case 10: //UpdateStudentGrade();
-                        break;
-                    case 11: //StudentReportCard();
-                        break;
-                    case 12: //AccountHealthStatus();
-                        break;
-                    case 13: //BulkSaleWithRevenue();
-                        break;
-                    case 14: //ScholarshipEligibilityCheck();
-                        break;
-                    case 15: //FullBalanceTopUpFlow();
-                        break;
-                    case 16: //QuickAccountOpening();
-                        break;
-                    case 17: //TotalStudentsCounter();
-                        break;
-                    case 18: //OverdrawnAccountCheck();
-                        break;
-                    case 19: //SetStudentSecurityPin();
-                        break;
-                    case 20:
-                        exitApp = true;
-                        Console.WriteLine("Goodbye!");
-                        break;
-                    default:
-                        Console.WriteLine("Invalid option, please choose between 1 and 20.");
-                        break;
+                    double amount = double.Parse(Console.ReadLine());
+                    account.Withdraw(amount);
+                    Console.WriteLine("Updated balance: " + account.Balance);
                 }
-
-                Console.WriteLine("If you want to clear the screen please press any key");
-                Console.ReadKey();
-                Console.Clear();
-
-            }
-
-
-        }
-
-        // Let the user choose the bank account details
-        static BankAccount ChooseAccount()
-        {
-            Console.Write("Choose the bank account (1 or 2): ");
-            string input = Console.ReadLine();
-            if (input == "2")
-            {
-                return account2;
-            }
-            return account1;
-
-
-
-
-            // Let the user choose the product:
-
-            static Product ChooseProduct()
-            {
-                Console.Write("Choose the product (1 or 2): ");
-                string input = Console.ReadLine();
-                if (input == "2")
+                catch (Exception)
                 {
-                    return product2;
+                    Console.WriteLine("Invalid amount entered.");
                 }
-                return product1;
             }
+
+            //----------------------------------------------------------
+            // Case 5: View Product Details
+            //----------------------------------------------------------
+            static void ViewProductDetails()
+            {
+                // Product product = ChooseProduct();
+                //double totalValue = product.GetInventoryValue();
+                //Console.WriteLine("Total inventory value: " + totalValue);
+            }
+
+
 
 
         }
-        // Case 1: View Account Details
-        static void ViewAccountDetails()
-        {
-            Console.Write("Choose the bank account (1 or 2): ");
-            int input = int.Parse(Console.ReadLine());
-            if (input == 1)
-            {
-                double result = account1.CheckBalance();
-                Console.WriteLine("returned balance" + result);
-            }
-            else if (input == 2)
-            {
-                double result = account2.CheckBalance();
-                Console.WriteLine("returned balance" + result);
-            }
-
-            else
-            {
-                Console.WriteLine("Enter valid account number");
-
-            }
-            BankAccount choosen = ChooseAccount();
-            choosen.CheckBalance();
-        }
-
-        //----------------------------------------------------------
-        // Case2: Update Student Address
-        //----------------------------------------------------------
-        static void UpdateStudentAddress()
-        {
-            static Student ChooseStudent()
-            {
-                Console.Write("Choose the student (1 or 2): ");
-                string input = Console.ReadLine();
-                if (input == "2")
-                {
-                    return student2;
-                }
-                return student1;
-
-                Student student = ChooseStudent();
-
-                Console.Write("Enter new address: ");
-                string newAddress = Console.ReadLine();
-                student.Address = newAddress;
-                Console.WriteLine("Address updated to: " + student.Address);
-            }
-        }
-        //----------------------------------------------------------
-        // Case 3: Make a Deposit
-        //----------------------------------------------------------
-        static void MakeDeposit()
-        {
-            BankAccount account = ChooseAccount();
-            Console.Write("Enter deposit amount: ");
-            try
-            {
-                double amount = double.Parse(Console.ReadLine());
-                account.Deposit(amount);
-                Console.WriteLine(account.HolderName + "'s updated balance: " + account.Balance);
-            }
-            catch (Exception)
-            {
-                Console.WriteLine("Invalid amount entered.");
-            }
-        }
-        //----------------------------------------------------------
-        // Case 4: Make a Withdrawal
-        //----------------------------------------------------------
-
-        static void MakeWithdrawal()
-        {
-            BankAccount account = ChooseAccount();
-            Console.Write("Enter withdrawal amount: ");
-            try
-            {
-                double amount = double.Parse(Console.ReadLine());
-                account.Withdraw(amount);
-                Console.WriteLine("Updated balance: " + account.Balance);
-            }
-            catch (Exception)
-            {
-                Console.WriteLine("Invalid amount entered.");
-            }
-        }
-
-        //----------------------------------------------------------
-        // Case 5: View Product Details
-        //----------------------------------------------------------
-        static void ViewProductDetails()
-        {
-            Product product = ChooseProduct();
-            double totalValue = product.GetInventoryValue();
-            Console.WriteLine("Total inventory value: " + totalValue);
-        }
-
-
-
-
     }
 }
-
 
 
 

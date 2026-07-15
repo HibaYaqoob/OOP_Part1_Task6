@@ -215,8 +215,10 @@
                             break;
                         case 11: StudentReportCard();
                             break;
-                        case 12: //AccountHealthStatus(); break;
-                        case 13: //BulkSaleWithRevenue(); break;
+                        case 12: AccountHealthStatus(); 
+                            break;
+                        case 13: BulkSaleWithRevenue(); 
+                            break;
                         case 14: //ScholarshipEligibilityCheck(); break;
                         case 15: //FullBalanceTopUpFlow(); break;
                         case 16: //QuickAccountOpening(); break;
@@ -542,7 +544,7 @@
         }
 
         // ----------------------------------------------------------
-        //Case 12 - Account Health Status
+        // Case 12 - Account Health Status
         // ----------------------------------------------------------
         static void AccountHealthStatus()
         {
@@ -563,6 +565,38 @@
             }
 
             Console.WriteLine("Account status: " + status);
+        }
+
+
+        // ----------------------------------------------------------
+        // Case 13 - Bulk Sale With Revenue Calculation
+        // ----------------------------------------------------------
+
+        static void BulkSaleWithRevenue()
+        {
+            Product product = ChooseProduct();
+            Console.Write("Enter quantity to sell: ");
+
+            try
+            {
+                int quantity = int.Parse(Console.ReadLine());
+
+                if (product.StockQuantity < quantity)
+                {
+                    int shortfall = quantity - product.StockQuantity;
+                    Console.WriteLine("Not enough stock. You need " + shortfall + " more unit(s) to fulfill this order.");
+                }
+                else
+                {
+                    double revenue = quantity * product.Price;
+                    product.Sell(quantity);
+                    Console.WriteLine("Sale completed. Revenue: " + revenue);
+                }
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid quantity entered.");
+            }
         }
 
 

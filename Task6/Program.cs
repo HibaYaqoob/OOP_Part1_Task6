@@ -205,8 +205,10 @@
                             break;
                         case 6: RegisterStudent();
                             break;
-                        case 7: //CompareAccountBalances(); break;
-                        case 8: //RestockProduct(); break;
+                        case 7: CompareAccountBalances(); 
+                            break;
+                        case 8: RestockProduct(); 
+                            break;
                         case 9: //TransferBetweenAccounts(); break;
                         case 10: //UpdateStudentGrade(); break;
                         case 11: //StudentReportCard(); break;
@@ -390,7 +392,9 @@
         }
 
 
-
+        //--------------------------------------------------------------------
+        //Case 6 - Register a Student
+        //--------------------------------------------------------------------
         static void RegisterStudent()
         {
             Student student = ChooseStudent();
@@ -400,11 +404,60 @@
             Console.WriteLine(student.Name + " has been registered successfully.");
         }
 
+        //------------------------------------------------------------------------
+        //Case 7 - Compare Two Account Balances
+        //------------------------------------------------------------------------
+        static void CompareAccountBalances()
+        {
+            if (account1.Balance > account2.Balance)
+            {
+                Console.WriteLine(account1.HolderName + " has a higher balance.");
+            }
+            else if (account2.Balance > account1.Balance)
+            {
+                Console.WriteLine(account2.HolderName + " has a higher balance.");
+            }
+            else
+            {
+                Console.WriteLine("Both accounts have equal balances.");
+            }
+        }
+
+        //------------------------------------------------------------------------
+        //Case 8 - Restock Product &Stock Level Check
+        //------------------------------------------------------------------------
+        static void RestockProduct()
+        {
+            Product product = ChooseProduct();
+            Console.Write("Enter quantity to restock: ");
+            try
+            {
+                int quantity = int.Parse(Console.ReadLine());
+                product.Restock(quantity);
+
+                if (product.StockQuantity < 10)
+                {
+                    Console.WriteLine("Stock level: Low (" + product.StockQuantity + ")");
+                }
+                else if (product.StockQuantity < 50)
+                {
+                    Console.WriteLine("Stock level: Moderate (" + product.StockQuantity + ")");
+                }
+                else
+                {
+                    Console.WriteLine("Stock level: Well Stocked (" + product.StockQuantity + ")");
+                }
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid quantity entered.");
+            }
+        }
 
 
 
     }
-    }
+}
 
 
 
